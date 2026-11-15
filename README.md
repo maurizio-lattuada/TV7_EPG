@@ -63,7 +63,7 @@ uv run pytest        # or: pip install pytest && python -m pytest
 
 `.github/workflows/epg.yml` runs:
 
-* every Sunday at **18:00 UTC**. GitHub sometimes starts scheduled jobs a few minutes late,
+* every Sunday at **19:00 UTC**. GitHub sometimes starts scheduled jobs a few minutes late,
 * on every push to `main`,
 * manually, via *Actions → Build and publish EPG → Run workflow*.
 
@@ -89,10 +89,10 @@ Tests and the Pages deployment still run on GitHub-hosted runners.
    macOS*, run the commands shown there, then install it as a background service with
    `./svc.sh install && ./svc.sh start`. The runner needs [uv](https://docs.astral.sh/uv/)
    on its `PATH`; uv downloads the right Python version itself.
-4. The Mac must be awake at 18:00 UTC on Sunday. If it is off or asleep, the job waits in the queue
+4. The Mac must be awake at 19:00 UTC on Sunday. If it is off or asleep, the job waits in the queue
    until the runner is back. A queued job is canceled after 24 hours. To wake the Mac:
    `sudo pmset repeat wakeorpoweron MTWRFSU 17:55:00`. That is Swiss local
-   time, so it is just before 18:00 UTC in winter (19:00) and summer (20:00).
+   time, so it is just before 19:00 UTC in winter (20:00) and summer (21:00).
 
 ## Layout
 
