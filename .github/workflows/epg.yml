@@ -63,15 +63,13 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  deploy:
+  # Packaging the Pages artifact happens on a GitHub-hosted runner (upload-pages-artifact
+  # needs GNU tar, which the self-hosted Mac lacks) and in its own job, so the artifact
+  # is finalized and listed before deploy-pages looks it up. Uploading and deploying in
+  # the same job races the artifact listing API ("No artifacts named github-pages").
+  package:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -80,5 +78,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+          retention-days: 1
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
